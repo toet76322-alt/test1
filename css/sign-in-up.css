@@ -1,0 +1,340 @@
+/* CONTAINER BASE SETUP */
+.auth-page-wrapper {
+    box-sizing: border-box;
+    min-height: calc(100vh - 80px);
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px; /* Generous wrapper outer space */
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.auth-page-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hide structural input controller */
+.auth-page-wrapper .auth-toggle-trigger {
+    display: none;
+}
+
+/* MAIN CARD CONTAINER */
+.auth-page-wrapper .auth-display-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    width: 900px; /* Expanded for more horizontal typing comfort */
+    max-width: 100%;
+    min-height: 560px; /* Locked height ensures no inner text leaks out */
+    display: flex;
+}
+
+/* FORMS LAYER HOLDER */
+.auth-page-wrapper .auth-forms-holder {
+    width: 100%;
+    display: flex;
+    position: relative;
+}
+
+/* INDIVIDUAL FORM LAYOUT SETTINGS */
+.auth-page-wrapper .auth-form-column {
+    width: 50%;
+    padding: 60px 50px; /* Increased interior padding to give content room */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+/* Content wrapper keeps things clustered perfectly without alignment shifting */
+.auth-page-wrapper .form-content-wrapper {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* TYPOGRAPHY */
+.auth-page-wrapper .auth-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+}
+
+.auth-page-wrapper .auth-lead {
+    font-size: 0.925rem;
+    color: #4b5563;
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+/* FORM ELEMENTS AND ROW SPACING */
+.auth-page-wrapper .auth-core-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Extra gaps prevent input lines from piling up */
+    width: 100%;
+}
+
+.auth-page-wrapper .auth-input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.auth-page-wrapper .auth-label-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-page-wrapper .auth-field-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* FIELD TEXT INTERACTION */
+.auth-page-wrapper .auth-input-row input {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #111827;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-page-wrapper .auth-input-row input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.auth-page-wrapper .auth-inline-link {
+    font-size: 0.85rem;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-page-wrapper .auth-inline-link:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON CONTROLS */
+.auth-page-wrapper .auth-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.auth-page-wrapper .btn-blue {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.auth-page-wrapper .btn-dark {
+    background-color: #111827;
+    color: #ffffff;
+}
+
+/* NAVIGATION HINTS ON PHONE VIEWPORTS */
+.auth-page-wrapper .auth-mobile-switch-notice {
+    display: none;
+}
+
+/* FIXED SLIDING CURTAIN SYSTEM (DESKTOP ONLY) */
+.auth-page-wrapper .auth-overlay-curtain {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 88;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.auth-page-wrapper .auth-curtain-inner {
+    background-color: #2563eb;
+    color: #ffffff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.auth-page-wrapper .curtain-message {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 50px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+}
+
+.auth-page-wrapper .curtain-msg-left {
+    transform: translateX(0);
+}
+
+.auth-page-wrapper .curtain-msg-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.auth-page-wrapper .curtain-message h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.auth-page-wrapper .curtain-message p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.auth-page-wrapper .curtain-toggle-btn {
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    border-radius: 30px;
+    padding: 12px 35px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.auth-page-wrapper .curtain-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* TRANSITION SLIDING ANIMATION ANIMATION SPECS */
+.auth-page-wrapper .auth-toggle-trigger:checked ~ .auth-display-card .auth-overlay-curtain {
+    transform: translateX(-100%);
+}
+
+.auth-page-wrapper .auth-toggle-trigger:checked ~ .auth-display-card .auth-curtain-inner {
+    transform: translateX(50%);
+}
+
+
+/* UNIVERSAL COMPACT AND TOUCH DEVICES RESPONSIVENESS (TABLETS & MOBILES) */
+@media (max-width: 868px) {
+    .auth-page-wrapper {
+        padding: 40px 16px;
+    }
+
+    .auth-page-wrapper .auth-display-card {
+        width: 100%;
+        max-width: 480px; /* Converts into a clean single vertical container layout */
+        min-height: auto;
+    }
+
+    /* Completely terminate the slide curtain mechanics on mobile to stop glitch rendering text */
+    .auth-page-wrapper .auth-overlay-curtain {
+        display: none;
+    }
+
+    .auth-page-wrapper .auth-forms-holder {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .auth-page-wrapper .auth-form-column {
+        width: 100%;
+        padding: 40px 24px;
+        position: static; /* Clear running overlays layouts instantly */
+    }
+
+    /* Hide unselected view block dynamically inside standard display tree flow */
+    .auth-page-wrapper .side-signin {
+        display: block;
+    }
+
+    .auth-page-wrapper .side-signup {
+        display: none;
+    }
+
+    /* Activate internal clean alternate switch text bars on touch devices */
+    .auth-page-wrapper .auth-mobile-switch-notice {
+        display: block;
+        margin-top: 30px;
+        text-align: center;
+        font-size: 0.925rem;
+        color: #4b5563;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 20px;
+    }
+
+    .auth-page-wrapper .auth-action-link {
+        color: #2563eb;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: 4px;
+    }
+    
+    .auth-page-wrapper .auth-action-link:hover {
+        text-decoration: underline;
+    }
+
+    /* RESPONSIVE DISPLAY LAYER TRIGGER STATES */
+    .auth-page-wrapper .auth-toggle-trigger:checked ~ .auth-display-card .side-signin {
+        display: none;
+    }
+
+    .auth-page-wrapper .auth-toggle-trigger:checked ~ .auth-display-card .side-signup {
+        display: block;
+    }
+}
+
+/* 1. Define the entrance animation */
+@keyframes modalFadeUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 2. Target the popover container ONLY when it is open */
+.auth-page-wrapper:popover-open {
+    animation: modalFadeUp 0.3s ease-out forwards;
+}
+
+/* 3. Smooth out the native backdrop overlay dimming effect */
+.auth-page-wrapper::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px); /* Optional: adds a modern blurry background */
+    transition: opacity 0.3s ease-out;
+}

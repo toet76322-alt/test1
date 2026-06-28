@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout Template</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/nav-sidebar.css">
+    <link rel="stylesheet" href="../css/index-layout.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <meta name="color-scheme" content="light">
+</head>
+<body id="top">
+
+    <input type="checkbox" id="sidebar-toggle">
+
+    <label for="sidebar-toggle" class="overlay"></label>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="Company Logo">
+            <span>Company Name</span>
+        </a>
+
+        <form action="#" method="GET" class="search-box desktop-search">
+            <input type="search" placeholder="Search website..." name="search" required>
+            <button type="submit" aria-label="Submit Search Query">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <ul class="desktop-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Categories <i class="fa-solid fa-angle-down"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#">Category One</a></li>
+                    <li><a href="#">Category Two</a></li>
+                    <li><a href="#">Category Three</a></li>
+                    <li><a href="#">Category Four</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Services <i class="fa-solid fa-angle-down"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#">Service One</a></li>
+                    <li><a href="#">Service Two</a></li>
+                    <li><a href="#">Service Three</a></li>
+                    <li><a href="#">Service Four</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Community</a></li>
+        </ul>
+
+        <div class="auth-container">
+            <button commandfor="auth-overlay-panel" command="show-popover" class="auth-trigger-btn" title="Log In / Sign Up Integration Portal">
+                <i class="fa-solid fa-circle-user" style="font-size: 2.2rem;"></i>
+            </button>
+        </div>
+
+        <label for="sidebar-toggle" class="open-btn" aria-label="Open Mobile Menu Drawer">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+    </header>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <label for="sidebar-toggle" class="close-btn" aria-label="Close Mobile Menu Drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+        </div>
+        
+        <form action="#" method="GET" class="search-box mobile-search">
+            <input type="search" placeholder="Search website..." name="search" required>
+            <button type="submit" aria-label="Submit Search Query">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">Home</a>
+            <details class="mobile-dropdown">
+                <summary>Categories</summary>
+                <div class="mobile-dropdown-content">
+                    <a href="#">Category One</a>
+                    <a href="#">Category Two</a>
+                    <a href="#">Category Three</a>
+                    <a href="#">Category Four</a>
+                </div>
+            </details>
+
+            <details class="mobile-dropdown">
+                <summary>Services</summary>
+                <div class="mobile-dropdown-content">
+                    <a href="#">Service One</a>
+                    <a href="#">Service Two</a>
+                    <a href="#">Service Three</a>
+                    <a href="#">Service Four</a>
+                </div>
+            </details>
+
+            <a href="#">Contact</a>
+            <a href="#">About</a>
+            <a href="#">Community</a>
+
+            <button commandfor="auth-overlay-panel" command="show-popover" class="mobile-auth sidebar-auth-trigger">
+                <i class="fa-solid fa-circle-user" style="font-size: 2.5rem;"></i> Log In / Sign Up
+            </button>
+        </nav>
+    </aside>
+
+    <main id="auth-overlay-panel" popover class="auth-page-wrapper">
+        
+        <button commandfor="auth-overlay-panel" command="hide-popover" class="modal-close-cross" aria-label="Close Authentication Panel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <input type="checkbox" id="auth-panel-switcher" class="auth-toggle-trigger">
+        
+        <div class="auth-display-card">
+            
+            <div class="auth-forms-holder">
+                
+                <div class="auth-form-column side-signup">
+                    <div class="form-content-wrapper">
+                        <h1 class="auth-heading">Create Account</h1>
+                        <p class="auth-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        
+                        <form action="load1.html" method="get" class="auth-core-form">
+                            <div class="auth-input-row">
+                                <label class="auth-field-label">Full Name</label>
+                                <input type="text" placeholder="Your name" required autocomplete="name">
+                            </div>
+                            <div class="auth-input-row">
+                                <label class="auth-field-label">Email Address</label>
+                                <input type="email" placeholder="name@example.com" required autocomplete="email">
+                            </div>
+                            <div class="auth-input-row">
+                                <label class="auth-field-label">Password</label>
+                                <input type="password" placeholder="Create strong password" required autocomplete="new-password">
+                            </div>
+                            <button type="submit" class="auth-btn btn-dark">Sign Up</button>
+                        </form>
+                        
+                        <div class="auth-mobile-switch-notice">
+                            <p>Already have an account? <label for="auth-panel-switcher" class="auth-action-link">Sign In</label></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-form-column side-signin">
+                    <div class="form-content-wrapper">
+                        <h1 class="auth-heading">Welcome Back</h1>
+                        <p class="auth-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        
+                        <form action="load.html" method="get" class="auth-core-form">
+                            <div class="auth-input-row">
+                                <label class="auth-field-label">Email Address</label>
+                                <input type="email" placeholder="name@example.com" required autocomplete="email">
+                            </div>
+                            <div class="auth-input-row">
+                                <div class="auth-label-split">
+                                    <label class="auth-field-label">Password</label>
+                                    <a href="forgot-password.html" class="auth-inline-link">Forgot password?</a>
+                                </div>
+                                <input type="password" placeholder="Enter your password" required autocomplete="current-password">
+                            </div>
+                            <button type="submit" class="auth-btn btn-blue">Sign In</button>
+                        </form>
+                        
+                        <div class="auth-mobile-switch-notice">
+                            <p>Don't have an account? <label for="auth-panel-switcher" class="auth-action-link">Sign Up</label></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="auth-overlay-curtain">
+                <div class="auth-curtain-inner">
+                    
+                    <div class="curtain-message curtain-msg-left">
+                        <h2>New Around Here?</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                        <label for="auth-panel-switcher" class="curtain-toggle-btn">Go To Sign Up</label>
+                    </div>
+
+                    <div class="curtain-message curtain-msg-right">
+                        <h2>Already Registered?</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                        <label for="auth-panel-switcher" class="curtain-toggle-btn">Go To Sign In</label>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="hero-section">
+        <div class="hero-copy">
+            <div class="hero-badge">New Feature</div>
+            <h1>Catchy Headline Title Goes Here</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit.</p>
+            <div class="hero-ctas">
+                <a href="#faq" class="primary">Primary CTA</a>
+                <a href="#community" class="secondary">Secondary CTA</a>
+            </div>
+        </div>
+        <div class="hero-media">
+            <div class="hero-card">
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-rocket"></i>
+                    <div>
+                        <strong>Value Proposition One</strong>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <strong>Value Proposition Two</strong>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-shield"></i>
+                    <div>
+                        <strong>Value Proposition Three</strong>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="highlight-section" aria-label="Feature highlights">
+        <div class="highlight-container">
+            <div class="highlight-copy">
+                <h2>Section Heading Title Label</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="highlight-cards">
+                <article class="highlight-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Feature Element One</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                </article>
+                <article class="highlight-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Feature Element Two</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                </article>
+                <article class="highlight-card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Feature Element Three</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2>Brand Name</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                <p><strong>Contact</strong>: info@example.com</p>
+                <p><strong>Phone</strong>: +1 (555) 012-3456</p>
+                <a href="#top">Back to top</a>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h3>Explore</h3>
+                    <a href="#">Link One</a>
+                    <a href="#">Link Two</a>
+                    <a href="#">Link Three</a>
+                    <a href="#">Link Four</a>
+                </div>
+                <div id="faq">
+                    <h3>Support</h3>
+                    <a href="#faq">FAQ</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Submit Ticket</a>
+                    <a href="#">Information</a>
+                </div>
+                <div>
+                    <h3>Community</h3>
+                    <a href="#"><i class="fa-brands fa-discord"></i>Platform One</a>
+                    <a href="#"><i class="fa-brands fa-telegram-plane"></i>Platform Two</a>
+                    <a href="#"><i class="fa-brands fa-microsoft"></i>Platform Three</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i>Platform Four</a>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Company Name. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="index.html" aria-label="Reference"><i class="fa-solid fa-book"></i> Reference</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-actions" aria-label="Quick actions">
+        <input type="checkbox" id="fab-toggle">
+        
+        <div class="fab-menu">
+            <a href="#top" title="Back to top" aria-label="Back to top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+            <a href="#faq" title="FAQ" aria-label="FAQ">
+                <i class="fa-solid fa-circle-question"></i>
+            </a>
+        </div>
+        
+        <label for="fab-toggle" class="fab-main-btn" aria-label="Toggle Quick Actions">
+            <i class="fa-solid fa-plus"></i>
+        </label>
+    </div>
+
+</body>
+</html>
